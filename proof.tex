@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Subexponential Collision Probability and $n$-th Root Limit for Random Pyranim Isomorphisms:\\Resolution of Open Question 4 of arXiv:2611.16153}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Open Question~4 of arXiv:2611.16153 by proving that for two uniformly random Pyranim game states $X, Y \in \mathcal{T}_n$ (where $|\mathcal{T}_n| = C_{n+1}$), the isomorphism probability satisfies
+\[
+  \exp\!\left(-(5\ln 4 + o(1))\frac{n\ln\ln n}{\ln n}\right)
+  \;\le\; \mathbb{P}(X \simeq Y \mid X, Y \in \mathcal{T}_n)
+  \;\le\; \exp\!\left(-(\ln 2 - o(1))\frac{n}{\ln n}\right),
+\]
+and in particular $\lim_{n\to\infty} \sqrt[n]{\mathbb{P}(X\simeq Y \mid X, Y \in \mathcal{T}_n)} = 1$.
+\end{abstract}
+
+\section{Class Size Formula}
+
+Let $N := n + 1$. By the characterization in arXiv:2611.16153, $\mathcal{T}_n$ is in bijection with the $C_N = \frac{1}{N+1}\binom{2N}{N}$ Dyck paths of semilength $N$, and each Dyck path decomposes uniquely as a concatenation $P_1 P_2 \cdots P_r$ of $r \ge 1$ primitive (irreducible) Dyck paths corresponding to the connected components of the associated unit interval graph $\Gamma(X)$ on $N$ vertices. Two states $X, Y \in \mathcal{T}_n$ are isomorphic ($X \simeq Y$) if and only if the multiset of their primitive components coincides up to reversal of each component.
+
+For each $k \ge 1$, there are $C_{k-1}$ primitive Dyck paths of semilength $k$, of which $s_k = \binom{k-1}{\lfloor (k-1)/2 \rfloor}$ are palindromic ($P^{\mathrm{rev}} = P$, orientation count $c(H)=1$) and the remaining $2p_k = C_{k-1} - s_k$ pair into $p_k$ non-palindromic reversal pairs (orientation count $c(H)=2$). Thus $\sum_{|H|=k} c(H) = C_{k-1}$. For any unlabeled unit interval graph $G = \bigsqcup_H H^{m_H}$ on $N$ vertices with $r = \sum_H m_H$ connected components, its isomorphism class $\mathrm{cl}(G) \subseteq \mathcal{T}_n$ has exact size
+\begin{equation}\label{eq:class-size}
+  |\mathrm{cl}(G)| = \frac{r!}{\prod_H m_H!} \prod_H c(H)^{m_H},
+\end{equation}
+and the collision probability is
+\begin{equation}\label{eq:collision}
+  \mathbb{P}(X \simeq Y \mid X, Y \in \mathcal{T}_n) = \frac{1}{C_N^2}\sum_{[G]} |\mathrm{cl}(G)|^2.
+\end{equation}
+
+\section{Main Theorem}
+
+\begin{lemma}[Two-Regime Class Size Bound]\label{lem:upper}
+Every unlabeled unit interval graph $G$ on $N$ vertices with $r$ connected components satisfies
+\[
+  |\mathrm{cl}(G)| \le \min\!\left(2^r r!,\; \frac{4^N}{2^r}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $c(H) \le 2$ and $\prod_H m_H! \ge 1$, equation~\eqref{eq:class-size} immediately gives $|\mathrm{cl}(G)| \le 2^r r!$. For the second bound, set $w_H := 2 c(H) / 4^{|H|} > 0$. Using the standard Catalan generating function $\sum_{k\ge 1} C_{k-1} z^k = \frac{1-\sqrt{1-4z}}{2}$ at $z = 1/4$, we obtain
+\[
+  \sum_{H} w_H = 2 \sum_{k=1}^{\infty} \frac{C_{k-1}}{4^k} = 2 \cdot \frac{1 - \sqrt{1-1}}{2} = 1.
+\]
+By the multinomial theorem,
+\[
+  1 = \left(\sum_H w_H\right)^r \ge \frac{r!}{\prod_H m_H!} \prod_H w_H^{m_H}
+    = \frac{r!}{\prod_H m_H!} \prod_H \left(\frac{2 c(H)}{4^{|H|}}\right)^{m_H}
+    = \frac{2^r}{4^N}\,|\mathrm{cl}(G)|,
+\]
+since $\sum_H m_H = r$ and $\sum_H m_H |H| = N$. Rearranging gives $|\mathrm{cl}(G)| \le 4^N / 2^r$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $n$,
+\[
+  \exp\!\left(-(5\ln 4 + o(1))\frac{n\ln\ln n}{\ln n}\right)
+  \;\le\; \mathbb{P}(X \simeq Y \mid X, Y \in \mathcal{T}_n)
+  \;\le\; \exp\!\left(-(\ln 2 - o(1))\frac{n}{\ln n}\right).
+\]
+In particular,
+\[
+  \lim_{n\to\infty} \sqrt[n]{\mathbb{P}(X \simeq Y \mid X, Y \in \mathcal{T}_n)} = 1.
+\]
+\end{theorem}
+
+\begin{proof}
+Set $N = n+1$. Recall that $C_N = \frac{4^N}{\sqrt{\pi} N^{3/2}}(1+o(1)) \le 4^N$.
+
+\medskip\noindent\textbf{Upper bound.}
+From \eqref{eq:collision} and $\sum_{[G]} |\mathrm{cl}(G)| = C_N$, we have
+\[
+  \mathbb{P}(X \simeq Y) = \sum_{[G]} \left(\frac{|\mathrm{cl}(G)|}{C_N}\right)^2 \le \max_{[G]} \frac{|\mathrm{cl}(G)|}{C_N}.
+\]
+Let $r_0 := N / \ln N$. For any $G$ with $r \ge r_0$ components, Lemma~\ref{lem:upper} yields
+\[
+  \frac{|\mathrm{cl}(G)|}{C_N} \le \frac{4^N / 2^r}{C_N} = O(N^{3/2}) \, 2^{-N/\ln N} = \exp\!\left(-(\ln 2 - o(1))\frac{n}{\ln n}\right).
+\]
+For any $G$ with $r < r_0$ components (and $N \ge 8$, so $2r_0 \le N$), Lemma~\ref{lem:upper} yields
+\[
+  |\mathrm{cl}(G)| \le 2^r r! \le (2r_0)^{r_0} \le N^{N/\ln N} = e^N,
+\]
+and hence $|\mathrm{cl}(G)|/C_N \le O(N^{3/2})(e/4)^N \ll \exp(-(\ln 2)\frac{n}{\ln n})$. Combining both cases gives the upper bound.
+
+\medskip\noindent\textbf{Lower bound.}
+For $N$ sufficiently large, set
+\[
+  k := \left\lceil \log_4 N + \frac{3}{2}\log_4 \log_4 N + 3 \right\rceil, \qquad r := \left\lfloor \frac{N}{k} \right\rfloor, \qquad q := N - rk \in \{0,1,\dots,k-1\}.
+\]
+Then $4^k \ge 64 N (\log_4 N)^{3/2}$ and $k = (1+o(1))\log_4 N$. Since $C_{k-1} = \frac{4^{k-1}}{\sqrt{\pi} k^{3/2}}(1+o(1))$ and $s_k = \binom{k-1}{\lfloor (k-1)/2\rfloor} \le 2^{k-1}$, we have for all sufficiently large $N$:
+\[
+  p_k = \frac{C_{k-1} - s_k}{2} \ge \frac{4^k}{16 k^{3/2}} \ge \frac{4 N (\log_4 N)^{3/2}}{k^{3/2}} \ge \frac{N}{k} \ge r.
+\]
+Choose $r$ pairwise non-isomorphic non-palindromic connected unit interval graphs $H_1,\dots,H_r$ of size $k$ (each with $c(H_i)=2$), and form $G_N := H_1 \sqcup \dots \sqcup H_r \sqcup q K_1$ on $N$ vertices (since $k \ge 2$, $K_1$ is distinct from every $H_i$). By \eqref{eq:class-size},
+\[
+  |\mathrm{cl}(G_N)| = \frac{(r+q)!}{q!}\,2^r \ge r!\,2^r \ge \left(\frac{2r}{e}\right)^r.
+\]
+Therefore, using $C_N \le 4^N$,
+\[
+  \ln\frac{C_N}{|\mathrm{cl}(G_N)|}
+  \le N\ln 4 - r\ln\frac{2r}{e}
+  = N\ln 4 - \left(\frac{N}{k} - O(1)\right)(\ln N - \ln\ln N + O(1)).
+\]
+Since $k\ln 4 = \ln N + \frac{3}{2}\ln\ln N + O(1)$, we have
+\[
+  1 - \frac{\ln N - \ln\ln N + O(1)}{k\ln 4}
+  = \frac{\frac{5}{2}\ln\ln N + O(1)}{\ln N + \frac{3}{2}\ln\ln N + O(1)}
+  = \left(\frac{5}{2} + o(1)\right)\frac{\ln\ln n}{\ln n}.
+\]
+Thus $\ln(C_N / |\mathrm{cl}(G_N)|) \le (\frac{5}{2}\ln 4 + o(1))\frac{n\ln\ln n}{\ln n}$, and by \eqref{eq:collision},
+\[
+  \mathbb{P}(X \simeq Y) \ge \left(\frac{|\mathrm{cl}(G_N)|}{C_N}\right)^2 \ge \exp\!\left(-(5\ln 4 + o(1))\frac{n\ln\ln n}{\ln n}\right).
+\]
+Taking $n$-th roots of both bounds gives $\lim_{n\to\infty}\sqrt[n]{\mathbb{P}(X\simeq Y \mid X, Y \in \mathcal{T}_n)} = 1$.
+\end{proof}
+
+\end{document}
